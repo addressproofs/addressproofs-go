@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **CustomerRef** | **string** |  | 
 **Chain** | Pointer to **NullableString** |  | [optional] 
 **ExpectedAddress** | Pointer to **NullableString** |  | [optional] 
-**Url** | Pointer to **NullableString** | The signing link to send to the customer, while pending. Single-use. | [optional] 
+**Url** | Pointer to **NullableString** | The signing link to send to the customer, while pending. Single-use. It points to the shared signing page (verify.addressproofs.com) or to the organization&#39;s own signing domain. | [optional] 
 **RedirectUrl** | Pointer to **NullableString** |  | [optional] 
 **Metadata** | Pointer to **map[string]interface{}** |  | [optional] 
 **CreatedAt** | **time.Time** |  | 

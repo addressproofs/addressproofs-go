@@ -28,7 +28,7 @@ type Verification struct {
 	CustomerRef string `json:"customer_ref"`
 	Chain NullableString `json:"chain,omitempty"`
 	ExpectedAddress NullableString `json:"expected_address,omitempty"`
-	// The signing link to send to the customer, while pending. Single-use.
+	// The signing link to send to the customer, while pending. Single-use. It points to the shared signing page (verify.addressproofs.com) or to the organization's own signing domain.
 	Url NullableString `json:"url,omitempty"`
 	RedirectUrl NullableString `json:"redirect_url,omitempty"`
 	Metadata map[string]interface{} `json:"metadata,omitempty"`
