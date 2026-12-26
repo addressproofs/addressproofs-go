@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **CustomerRef** | **string** |  | 
 **Chain** | Pointer to **NullableString** |  | [optional] 
 **ExpectedAddress** | Pointer to **NullableString** |  | [optional] 
-**Url** | Pointer to **NullableString** | The signing link to send to the customer, while pending. Single-use. It points to the shared signing page (verify.addressproofs.com) or to the organization&#39;s own signing domain. | [optional] 
+**Url** | Pointer to **NullableString** | The signing link to send to the customer, while pending. Single-use. Always null for read-only keys and in webhooks, since the link authorizes submitting a proof. It points to the shared signing page (verify.addressproofs.com) or to the organization&#39;s own signing domain. | [optional] 
 **RedirectUrl** | Pointer to **NullableString** |  | [optional] 
 **Metadata** | Pointer to **map[string]interface{}** |  | [optional] 
 **CreatedAt** | **time.Time** |  | 
@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **SignatureFormat** | Pointer to **NullableString** | How it was proven, e.g. eip191, bip137, bip322-simple, ton-proof, test-payment, screenshot, declaration. | [optional] 
 **Method** | Pointer to **NullableString** | How the customer proved it, e.g. wallet, walletconnect, hardware, air-gapped, multisig, xpub, test-payment, screenshot, declaration. | [optional] 
 **Wallet** | Pointer to **NullableString** | The wallet or device name, as reported. | [optional] 
+**Proves** | Pointer to **NullableString** | What the proof shows: control means the customer can move funds, view_only means they can see payments to the address but not spend from it, and null means nothing is proven yet (or the verification failed, expired or was canceled). | [optional] 
 **Statement** | Pointer to **NullableString** | The exact statement the customer signed. | [optional] 
 **Checks** | Pointer to **[]string** | What the server verified. | [optional] 
 **OnChainChecks** | Pointer to **[]string** | Checks that depend on the chain&#39;s state, for you to confirm where relevant. | [optional] 
@@ -592,6 +593,41 @@ HasWallet returns a boolean if a field has been set.
 `func (o *Verification) UnsetWallet()`
 
 UnsetWallet ensures that no value is present for Wallet, not even an explicit nil
+### GetProves
+
+`func (o *Verification) GetProves() string`
+
+GetProves returns the Proves field if non-nil, zero value otherwise.
+
+### GetProvesOk
+
+`func (o *Verification) GetProvesOk() (*string, bool)`
+
+GetProvesOk returns a tuple with the Proves field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProves
+
+`func (o *Verification) SetProves(v string)`
+
+SetProves sets Proves field to given value.
+
+### HasProves
+
+`func (o *Verification) HasProves() bool`
+
+HasProves returns a boolean if a field has been set.
+
+### SetProvesNil
+
+`func (o *Verification) SetProvesNil(b bool)`
+
+ SetProvesNil sets the value for Proves to be an explicit nil
+
+### UnsetProves
+`func (o *Verification) UnsetProves()`
+
+UnsetProves ensures that no value is present for Proves, not even an explicit nil
 ### GetStatement
 
 `func (o *Verification) GetStatement() string`

@@ -28,7 +28,7 @@ type Verification struct {
 	CustomerRef string `json:"customer_ref"`
 	Chain NullableString `json:"chain,omitempty"`
 	ExpectedAddress NullableString `json:"expected_address,omitempty"`
-	// The signing link to send to the customer, while pending. Single-use. It points to the shared signing page (verify.addressproofs.com) or to the organization's own signing domain.
+	// The signing link to send to the customer, while pending. Single-use. Always null for read-only keys and in webhooks, since the link authorizes submitting a proof. It points to the shared signing page (verify.addressproofs.com) or to the organization's own signing domain.
 	Url NullableString `json:"url,omitempty"`
 	RedirectUrl NullableString `json:"redirect_url,omitempty"`
 	Metadata map[string]interface{} `json:"metadata,omitempty"`
@@ -46,6 +46,8 @@ type Verification struct {
 	Method NullableString `json:"method,omitempty"`
 	// The wallet or device name, as reported.
 	Wallet NullableString `json:"wallet,omitempty"`
+	// What the proof shows: control means the customer can move funds, view_only means they can see payments to the address but not spend from it, and null means nothing is proven yet (or the verification failed, expired or was canceled).
+	Proves NullableString `json:"proves,omitempty"`
 	// The exact statement the customer signed.
 	Statement NullableString `json:"statement,omitempty"`
 	// What the server verified.
@@ -725,6 +727,48 @@ func (o *Verification) UnsetWallet() {
 	o.Wallet.Unset()
 }
 
+// GetProves returns the Proves field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Verification) GetProves() string {
+	if o == nil || IsNil(o.Proves.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Proves.Get()
+}
+
+// GetProvesOk returns a tuple with the Proves field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Verification) GetProvesOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Proves.Get(), o.Proves.IsSet()
+}
+
+// HasProves returns a boolean if a field has been set.
+func (o *Verification) HasProves() bool {
+	if o != nil && o.Proves.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProves gets a reference to the given NullableString and assigns it to the Proves field.
+func (o *Verification) SetProves(v string) {
+	o.Proves.Set(&v)
+}
+// SetProvesNil sets the value for Proves to be an explicit nil
+func (o *Verification) SetProvesNil() {
+	o.Proves.Set(nil)
+}
+
+// UnsetProves ensures that no value is present for Proves, not even an explicit nil
+func (o *Verification) UnsetProves() {
+	o.Proves.Unset()
+}
+
 // GetStatement returns the Statement field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Verification) GetStatement() string {
 	if o == nil || IsNil(o.Statement.Get()) {
@@ -1176,6 +1220,9 @@ func (o Verification) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Wallet.IsSet() {
 		toSerialize["wallet"] = o.Wallet.Get()
+	}
+	if o.Proves.IsSet() {
+		toSerialize["proves"] = o.Proves.Get()
 	}
 	if o.Statement.IsSet() {
 		toSerialize["statement"] = o.Statement.Get()
